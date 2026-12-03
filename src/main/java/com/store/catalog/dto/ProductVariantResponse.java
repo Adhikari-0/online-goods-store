@@ -1,9 +1,9 @@
 package com.store.catalog.dto;
 
-import com.store.catalog.ProductVariant;
-
 import java.math.BigDecimal;
 import java.time.Instant;
+
+import com.store.catalog.entity.ProductVariant;
 
 public record ProductVariantResponse(
     Long id,

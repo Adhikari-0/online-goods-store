@@ -1,7 +1,7 @@
 package com.store.catalog.dto;
 
-import com.store.catalog.Product;
-import com.store.catalog.ProductStatusEnum;
+import com.store.catalog.entity.Product;
+import com.store.catalog.enums.ProductStatusEnum;
 
 import java.math.BigDecimal;
 import java.time.Instant;

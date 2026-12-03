@@ -1,8 +1,8 @@
 package com.store.catalog.dto;
 
-import com.store.catalog.Brand;
-
 import java.time.Instant;
+
+import com.store.catalog.entity.Brand;
 
 public record BrandResponse(
     Long id,

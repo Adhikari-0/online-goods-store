@@ -1,6 +1,6 @@
 package com.store.catalog.dto;
 
-import com.store.catalog.Attribute;
+import com.store.catalog.entity.Attribute;
 
 public record AttributeResponse(
     Long id,

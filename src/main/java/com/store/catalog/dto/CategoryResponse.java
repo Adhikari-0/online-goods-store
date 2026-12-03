@@ -1,9 +1,9 @@
 package com.store.catalog.dto;
 
-import com.store.catalog.Category;
-
 import java.time.Instant;
 import java.util.List;
+
+import com.store.catalog.entity.Category;
 
 public record CategoryResponse(
     Long id,

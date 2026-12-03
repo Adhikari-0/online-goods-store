@@ -1,6 +1,6 @@
 package com.store.catalog.dto;
 
-import com.store.catalog.ProductImage;
+import com.store.catalog.entity.ProductImage;
 
 public record ProductImageResponse(
     Long id,
