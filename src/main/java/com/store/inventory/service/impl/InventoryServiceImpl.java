@@ -12,7 +12,9 @@ import com.store.inventory.service.InventoryService;
 import com.store.inventory.service.StockAlertService;
 import com.store.security.CustomUserDetails;
 import com.store.user.User;
+import com.store.user.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +33,7 @@ public class InventoryServiceImpl implements InventoryService {
 	private final ReservationRepository reservationRepository;
 	private final StockMovementRepository movementRepository;
 	private final StockAlertService stockAlertService;
+	private final UserRepository userRepository;
 
 	@Override
 	public InventoryResponse create(CreateInventoryRequest req) {
@@ -178,12 +181,27 @@ public class InventoryServiceImpl implements InventoryService {
 				.reference(reference).note(note).createdBy(currentUser()).build());
 	}
 
+	/**
+	 * Resolves the currently-authenticated User.
+	 *
+	 * <p>CustomUserDetails is stateless (id + email + roles + permissions only), so we
+	 * look up the entity by id. getReferenceById returns a lazy Hibernate proxy — no
+	 * SELECT fires unless a field is touched, and for StockMovement.created_by only the
+	 * FK id is needed. So this is effectively zero-extra-query.</p>
+	 */
 	private User currentUser() {
-		var auth = SecurityContextHolder.getContext().getAuthentication();
-		if (auth != null && auth.getPrincipal() instanceof CustomUserDetails details) {
-			return details.getUser();
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		if (auth == null || !auth.isAuthenticated()) {
+			return null;
 		}
-		return null;
+		if (!(auth.getPrincipal() instanceof CustomUserDetails details)) {
+			return null;
+		}
+		Long userId = details.getId();
+		if (userId == null) {
+			return null;
+		}
+		return userRepository.getReferenceById(userId);
 	}
 
 	private InventoryResponse toResponse(Inventory inv) {
@@ -199,7 +217,7 @@ public class InventoryServiceImpl implements InventoryService {
 	private StockMovementResponse toMovementResponse(StockMovement m) {
 		return StockMovementResponse.builder().id(m.getId()).inventoryId(m.getInventory().getId()).type(m.getType())
 				.quantityChange(m.getQuantityChange()).reference(m.getReference()).note(m.getNote())
-				.createdBy(m.getCreatedBy() != null ? m.getCreatedBy().getUsername() : null).createdAt(m.getCreatedAt())
+				.createdBy(m.getCreatedBy() != null ? m.getCreatedBy().getEmail() : null).createdAt(m.getCreatedAt())
 				.build();
 	}
 }
