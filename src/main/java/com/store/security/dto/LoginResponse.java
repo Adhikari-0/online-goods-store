@@ -13,6 +13,7 @@ public record LoginResponse(
         Long id,
         String email,
         String fullName,
+        String phone,
         Set<String> roles,
         Set<String> permissions
     ) {}

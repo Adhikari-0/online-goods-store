@@ -1,6 +1,5 @@
 package com.store.user;
 
-import com.store.auth.Role;
 import com.store.auth.RoleRepository;
 import com.store.auth.UserRole;
 import com.store.auth.UserRoleRepository;
@@ -38,7 +37,7 @@ public class UserServiceImpl implements UserService {
 		this.passwordEncoder = passwordEncoder;
 	}
 
-	// Creating User by Super-Admin
+	// self created user
 	@Override
 	public UserResponse create(CreateUserRequest request) {
 		if (userRepository.existsByEmail(request.email())) {
@@ -50,7 +49,7 @@ public class UserServiceImpl implements UserService {
 		user.setPasswordHash(passwordEncoder.encode(request.password()));
 		user.setFullName(request.fullName());
 		user.setPhone(request.phone());
-		user.setStatus(UserStatusEnum.PENDING_VERIFICATION);
+		user.setStatus(UserStatusEnum.ACTIVE);
 
 		User saved = userRepository.save(user);
 

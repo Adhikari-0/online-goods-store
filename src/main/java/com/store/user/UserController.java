@@ -50,8 +50,16 @@ public class UserController {
 		if (principal == null) {
 			return ResponseEntity.status(401).build();
 		}
-		return ResponseEntity.ok(new LoginResponse.UserSummary(principal.getId(), principal.getUsername(), null,
-				principal.getRoles(), principal.getPermissions()));
+
+		User user = userService.getEntityById(principal.getId());
+
+		return ResponseEntity.ok(new LoginResponse.UserSummary(
+				principal.getId(),
+				principal.getUsername(),
+				user.getFullName(),
+				user.getPhone(),
+				principal.getRoles(),
+				principal.getPermissions()));
 	}
 
 	@GetMapping("/by-email")
