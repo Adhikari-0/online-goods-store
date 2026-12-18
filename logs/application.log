@@ -1203,3 +1203,45 @@ org.springframework.security.authentication.BadCredentialsException: Bad credent
 2026-12-18 16:21:13.791 [Thread-33] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-12-18 16:21:13.792 [Thread-33] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown initiated...
 2026-12-18 16:21:13.794 [Thread-33] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown completed.
+2026-12-18 16:21:13.933 [restartedMain] INFO  c.store.OnlineGoodsStoreApplication - Starting OnlineGoodsStoreApplication using Java 21.0.11 with PID 17452 (D:\SpringBootProject\online-goods-store\target\classes started by Nepal in D:\SpringBootProject\online-goods-store)
+2026-12-18 16:21:13.934 [restartedMain] DEBUG c.store.OnlineGoodsStoreApplication - Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-12-18 16:21:13.934 [restartedMain] INFO  c.store.OnlineGoodsStoreApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-18 16:21:14.213 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-18 16:21:14.299 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 84 ms. Found 22 JPA repository interfaces.
+2026-12-18 16:21:14.446 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 1001 (http)
+2026-12-18 16:21:14.446 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-1001"]
+2026-12-18 16:21:14.447 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-18 16:21:14.447 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-18 16:21:14.476 [restartedMain] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 540 ms
+2026-12-18 16:21:14.580 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-18 16:21:14.581 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Starting...
+2026-12-18 16:21:14.679 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-10 - Added connection org.postgresql.jdbc.PgConnection@3715078e
+2026-12-18 16:21:14.679 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Start completed.
+2026-12-18 16:21:14.694 [restartedMain] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-18 16:21:15.239 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-18 16:21:15.386 [restartedMain] DEBUG c.s.security.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-12-18 16:21:16.160 [restartedMain] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-12-18 16:21:16.161 [restartedMain] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-18 16:21:16.469 [restartedMain] DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-12-18 16:21:16.836 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-1001"]
+2026-12-18 16:21:16.840 [restartedMain] INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 1001 (http) with context path '/'
+2026-12-18 16:21:16.844 [restartedMain] INFO  c.store.OnlineGoodsStoreApplication - Started OnlineGoodsStoreApplication in 2.942 seconds (process running for 2406.482)
+2026-12-18 16:21:16.880 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-18 16:21:20.561 [http-nio-1001-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18 16:21:20.561 [http-nio-1001-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-18 16:21:20.565 [http-nio-1001-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-12-18 16:21:20.567 [http-nio-1001-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/auth/login
+2026-12-18 16:21:20.568 [http-nio-1001-exec-2] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-12-18 16:21:20.569 [http-nio-1001-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/auth/login
+2026-12-18 16:21:21.592 [http-nio-1001-exec-2] DEBUG o.s.s.a.d.DaoAuthenticationProvider - Authenticated user
+2026-12-18 16:21:36.975 [http-nio-1001-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/auth/me
+2026-12-18 16:21:36.989 [http-nio-1001-exec-4] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-12-18 16:21:36.999 [http-nio-1001-exec-5] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/auth/me
+2026-12-18 16:21:37.001 [http-nio-1001-exec-6] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/auth/refresh?refreshToken=eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzdG9yZS1hcHAiLCJzdWIiOiJhbGljZTNAc3RvcmUuY29tIiwidWlkIjo1LCJyb2xlcyI6WyJVU0VSIl0sInBlcm1zIjpbXSwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3OTc1ODg0MzYsImV4cCI6MTc5ODE5MzIzNn0.DYgTLZeU8x9yp8dxZ5903Sc7sqHJcLcbQ09VR8R2ChgIGFM7sNNdmTnA9RsQGahDxnnL1DijJbnb0HCp6ZTbmA
+2026-12-18 16:21:37.005 [http-nio-1001-exec-6] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-12-18 16:21:37.006 [http-nio-1001-exec-6] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/auth/refresh?refreshToken=eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzdG9yZS1hcHAiLCJzdWIiOiJhbGljZTNAc3RvcmUuY29tIiwidWlkIjo1LCJyb2xlcyI6WyJVU0VSIl0sInBlcm1zIjpbXSwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3OTc1ODg0MzYsImV4cCI6MTc5ODE5MzIzNn0.DYgTLZeU8x9yp8dxZ5903Sc7sqHJcLcbQ09VR8R2ChgIGFM7sNNdmTnA9RsQGahDxnnL1DijJbnb0HCp6ZTbmA
+2026-12-18 16:21:37.007 [http-nio-1001-exec-5] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-12-18 16:21:37.044 [http-nio-1001-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/auth/me
+2026-12-18 16:21:37.056 [http-nio-1001-exec-7] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/auth/me
+2026-12-18 16:21:37.063 [http-nio-1001-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/auth/me
+2026-12-18 16:21:37.078 [http-nio-1001-exec-8] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/auth/me
